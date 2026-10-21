@@ -1,0 +1,36 @@
+{
+  "name": "kakunin-csv-reconcile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Verify CSV updates against expected rows, a baseline, and protected columns.",
+  "type": "module",
+  "main": "./lib/core.cjs",
+  "module": "./lib/index.js",
+  "types": "./lib/core.d.cts",
+  "exports": {
+    ".": {
+      "import": { "types": "./lib/index.d.ts", "default": "./lib/index.js" },
+      "require": { "types": "./lib/core.d.cts", "default": "./lib/core.cjs" }
+    },
+    "./browser": "./lib/core.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib/", "examples/", "README.md", "README.ja.md", "LICENSE", "CHANGELOG.md", "PROVENANCE.md"],
+  "sideEffects": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node test/regression.cjs && node --test test/integration.test.mjs",
+    "test:types": "tsc -p test/types/tsconfig.json",
+    "example": "node examples/reconcile.mjs",
+    "check": "npm test && npm run test:types && npm run example && npm run test:package",
+    "test:package": "node scripts/check-package.mjs"
+  },
+  "keywords": ["csv", "reconciliation", "validation", "data-migration", "diff"],
+  "author": "kotokotokanato",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kotokotokanato/kakunin-csv-reconcile.git"
+  },
+  "license": "MIT",
+  "devDependencies": { "typescript": "5.9.3" }
+}
