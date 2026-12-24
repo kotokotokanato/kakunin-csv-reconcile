@@ -1,5 +1,7 @@
 # KAKUNIN CSV Reconcile
 
+[![Check](https://github.com/kotokotokanato/kakunin-csv-reconcile/actions/workflows/check.yml/badge.svg)](https://github.com/kotokotokanato/kakunin-csv-reconcile/actions/workflows/check.yml)
+
 Check whether a CSV update matches its instructions, while keeping protected columns unchanged.
 
 Dependency-free JavaScript for Node.js 22+ and modern browsers. Includes ESM, CommonJS, TypeScript declarations, and a browser classic-script entry. No AI service, server, telemetry, or network access is required.
